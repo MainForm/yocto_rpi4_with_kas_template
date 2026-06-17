@@ -1,0 +1,50 @@
+header:
+  version: 11
+
+repos:
+  poky:
+    url: https://git.yoctoproject.org/poky
+    branch: scarthgap
+    path: sources/poky
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-openembedded:
+    url: https://github.com/openembedded/meta-openembedded.git
+    branch: scarthgap
+    path: sources/meta-openembedded
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+      meta-multimedia:
+
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    branch: scarthgap
+    path: sources/meta-raspberrypi
+    layers:
+      .:
+      
+machine: raspberrypi4-64
+distro: poky
+
+target:
+  - core-image-base
+
+
+local_conf_header:
+  base: |
+    CONF_VERSION = "2"
+
+  rpi4: |
+    ENABLE_UART = "1"
+    GPU_MEM = "64"
+
+  image: |
+    IMAGE_FSTYPES += "wic.bz2"
+
+  licenses: |
+    LICENSE_FLAGS_ACCEPTED += "synaptics-killswitch"
